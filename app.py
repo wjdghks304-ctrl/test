@@ -87,7 +87,7 @@ def pause_timer():
 # 타이머 계속 진행
 def resume_timer():
     if st.session_state.running and st.session_state.paused:
-        # 현재 시간 기준으로 남은 시간을 다시 더해 end_time재설정
+        # 현재 시간 기준으로 남은 시간을 다시 더해 end_time 재설정
         st.session_state.end_time = time.monotonic() + st.session_state.remaining_sec
         st.session_state.paused = False
 
@@ -105,7 +105,8 @@ st.title("⏱️ 나만의 반응형 타이머")
 is_active = st.session_state.running
 
 st.caption("⚡ 빠른시간 설정")
-p_col1, p_col2, p_col3, p_col4 = st.columns(4)
+# 5개의 컬럼으로 분할하여 30분 버튼 추가
+p_col1, p_col2, p_col3, p_col4, p_col5 = st.columns(5)
 with p_col1:
     st.button("1분", on_click=set_preset, args=(1,), disabled=is_active, use_container_width=True)
 with p_col2:
@@ -114,6 +115,8 @@ with p_col3:
     st.button("5분", on_click=set_preset, args=(5,), disabled=is_active, use_container_width=True)
 with p_col4:
     st.button("10분", on_click=set_preset, args=(10,), disabled=is_active, use_container_width=True)
+with p_col5:
+    st.button("30분", on_click=set_preset, args=(30,), disabled=is_active, use_container_width=True)
 
 # 분/초 입력창
 col_m, col_s = st.columns(2)
